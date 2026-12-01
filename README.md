@@ -4,5 +4,5 @@
 
 ### Задание 1
 
-![Схема БД](https://github.com/grigarazH/12-01-hw/img/12-01-hw-1.png)`
+![Схема БД](https://github.com/grigarazH/12-01-hw/blob/main/img/12-01-hw-1.png)`
 
