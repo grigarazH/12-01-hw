@@ -25,7 +25,7 @@ ON address.address_id = store.address_id
 JOIN city 
 ON city.city_id = address.city_id
 GROUP BY customer.store_id
-HAVING COUNT(*) > 300;
+HAVING customer_count > 300;
 ```
 
 Результат:
@@ -46,13 +46,13 @@ SELECT COUNT(*) FROM film
 Получите информацию, за какой месяц была получена наибольшая сумма платежей, и добавьте информацию по количеству аренд за этот месяц.
 
 ```
-SELECT MONTH(payment_date) as payment_month,
+SELECT MONTH(payment_date) as payment_month, YEAR(payment_date) as payment_year
     SUM(amount) as payment_sum,
     COUNT(rental.rental_id) as rental_count
     FROM payment 
     LEFT JOIN rental 
-    ON MONTH(payment_date) = MONTH(rental_date) 
-    GROUP BY payment_month 
+    ON MONTH(payment_date) = MONTH(rental_date) AND YEAR(payment_date) = YEAR(rental_date)
+    GROUP BY payment_month, payment_year
     ORDER BY payment_sum DESC 
     LIMIT 1;
 ```
